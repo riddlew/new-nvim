@@ -1,0 +1,8 @@
+require('settings')
+require('plugins')
+require('keymaps')
+require('tabline')
+require('autocmds')
+require('functions')
+require('winbar')
+require('theme')
