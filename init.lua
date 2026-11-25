@@ -1,6 +1,6 @@
 require('settings')
-require('plugins')
 require('keymaps')
+require('plugins')
 require('tabline')
 require('autocmds')
 require('functions')
