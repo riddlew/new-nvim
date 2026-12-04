@@ -37,3 +37,19 @@ if &diff
 	let g:indent_blankline_enabled = v:false
 endif
 ]]
+
+-- Highlight line when yanking
+vim.api.nvim_create_autocmd("TextYankPost", {
+    desc = "Highlight when yanking text",
+    group = vim.api.nvim_create_augroup("highlighted-yank", { clear = true }),
+    callback = function()
+	-- vim.hl.hl_op() on nvim 0.13+
+	vim.hl.on_yank({
+	    higroup = "IncSearch", -- Highlight group to use (default: "IncSearch")
+	    timeout = 200,         -- Duration in milliseconds (default: 150)
+	    on_visual = true,      -- Highlight in visual mode as well (default: true)
+	    on_macro = false,      -- Highlight during macro execution (default: false)
+	})
+    end
+})
+
