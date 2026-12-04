@@ -16,8 +16,33 @@ require("snacks").setup({
 	words = { enabled = true },
 	picker = {
 		enabled = true,
+		prompt = "> ",
+		icons = {
+			files = {
+				enabled = true,
+				dir = "+ ",
+				dir_open = "- ",
+				file = ""
+			},
+			tree = {
+				vertical = "│ ",
+				middle   = "├╴",
+				last     = "└╴",
+			},
+			git = {
+				staged    = "S",
+				added     = "+",
+				deleted   = "-",
+				ignored   = "I",
+				modified  = "M",
+				renamed   = "R",
+				unmerged  = "U",
+				untracked = "?",
+			},
+		},
 		sources = {
 			explorer = {
+				prompt = "> ",
 				follow_file = false,
 				layout = {
 					layout = { position = "right" }
