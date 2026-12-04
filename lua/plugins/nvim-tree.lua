@@ -23,14 +23,47 @@ require("nvim-tree").setup({
 		indent_width = 2,
 		indent_markers = {
 			enable = true,
+			icons = {
+				corner = "└",
+				edge = "│",
+				item = "│",
+				bottom = "─",
+				none = " ",
+			}
 		},
 		icons = {
+			web_devicons = {
+				file = { enable = false },
+				folder = { enable = false },
+			},
+			symlink_arrow = " -> ",
 			show = {
 				folder_arrow = false,
 			},
 			git_placement = "after",
 			glyphs = {
+				default = " ",
+				symlink = "@",
 				bookmark = "*",
+				modified = "●",
+				hidden = "",
+				folder = {
+					default = "+",
+					open = "-",
+					empty = "+",
+					empty_open = "-",
+					symlink = "@",
+					symlink_open = "@",
+				},
+				git = {
+					unstaged = "!",
+					staged = "+",
+					unmerged = "!",
+					renamed = "→",
+					untracked = "?",
+					deleted = "x",
+					ignored = "i",
+				},
 			},
 		},
 		special_files = {
@@ -40,6 +73,18 @@ require("nvim-tree").setup({
 			-- "README.md",
 			-- "readme.md",
 		},
+	},
+	diagnostics = {
+		enable = true,
+		icons = {
+			error = "E",
+			warning = "W",
+			info = "I",
+			hint = "H",
+		},
+	},
+	modified = {
+		enable = true,
 	},
 	filters = {
 		dotfiles = false,

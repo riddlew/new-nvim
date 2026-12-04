@@ -1,0 +1,39 @@
+[submodule "pack/custom/opt/comment.nvim"]
+	path = pack/custom/opt/comment.nvim
+	url = https://github.com/numtostr/comment.nvim.git
+[submodule "pack/custom/opt/diffview.nvim"]
+	path = pack/custom/opt/diffview.nvim
+	url = https://github.com/sindrets/diffview.nvim
+[submodule "pack/custom/opt/vim-fugitive"]
+	path = pack/custom/opt/vim-fugitive
+	url = https://github.com/tpope/vim-fugitive
+[submodule "pack/custom/opt/gitsigns.nvim"]
+	path = pack/custom/opt/gitsigns.nvim
+	url = https://github.com/lewis6991/gitsigns.nvim
+[submodule "pack/custom/opt/neogit"]
+	path = pack/custom/opt/neogit
+	url = https://github.com/neogitorg/neogit
+[submodule "pack/custom/opt/nvim-tree.lua"]
+	path = pack/custom/opt/nvim-tree.lua
+	url = https://github.com/nvim-tree/nvim-tree.lua
+[submodule "pack/custom/opt/nvim-treesitter"]
+	path = pack/custom/opt/nvim-treesitter
+	url = https://github.com/nvim-treesitter/nvim-treesitter
+[submodule "pack/custom/opt/snacks.nvim"]
+	path = pack/custom/opt/snacks.nvim
+	url = https://github.com/folke/snacks.nvim
+[submodule "pack/custom/opt/vim-easy-align"]
+	path = pack/custom/opt/vim-easy-align
+	url = https://github.com/junegunn/vim-easy-align
+[submodule "pack/custom/opt/vim-sleuth"]
+	path = pack/custom/opt/vim-sleuth
+	url = https://github.com/tpope/vim-sleuth
+[submodule "pack/custom/opt/vim-sneak"]
+	path = pack/custom/opt/vim-sneak
+	url = https://github.com/justinmk/vim-sneak
+[submodule "pack/custom/opt/vim-tmux-navigator"]
+	path = pack/custom/opt/vim-tmux-navigator
+	url = https://github.com/christoomey/vim-tmux-navigator
+[submodule "pack/custom/opt/which-key.nvim"]
+	path = pack/custom/opt/which-key.nvim
+	url = https://github.com/folke/which-key.nvim

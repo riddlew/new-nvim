@@ -24,8 +24,7 @@ map('n', '<C-u>', '<C-u>zz', { noremap = true, silent = true })
 -- map('v', '<Tab>', '<Plug>(MatchitVisualForward)', { noremap = true, silent = true })
 
 -- <leader>Tab switches between last file.
-map('n', '<leader><Tab>', '<C-^>', { noremap = true, silent = true, desc = "visit last file" })
-map('v', '<leader><Tab>', '<C-^>', { noremap = true, silent = true, desc = "visit last file" })
+map({'n','v'}, '<leader><Tab>', '<C-^>', { noremap = true, silent = true, desc = "visit last file" })
 
 -- Undo break points to make undos better for insert mode.
 map('i', ',', ',<C-g>u', { noremap = true, silent = true })
@@ -93,7 +92,7 @@ map('x', 'k', 'gk', { noremap = true, silent = true })
 -- map('n', '<leader>Bk', '<plug>BookmarkMoveUp',   { desc = "move up" })
 
 -- Maximize current split
-map('n', '<leader>m', '<cmd>lua MaximizeToggle()<CR>', { noremap = true, silent = true, desc = "maximize" })
+--map('n', '<leader>m', '<cmd>lua MaximizeToggle()<CR>', { noremap = true, silent = true, desc = "maximize" })
 
 -- Undo tree
 map('n', '<leader>u', ':UndotreeToggle<CR>',           { noremap = true, silent = true, desc = "undo tree" })
@@ -102,43 +101,43 @@ map('n', '<leader>u', ':UndotreeToggle<CR>',           { noremap = true, silent 
 map('n', 'Q',         ':copen<CR>',     { noremap = true, silent = true, desc = "quickfix open" })
 
 -- Cycle buffers.
-map('n', '{', ':bp<CR>',        { noremap = true, silent = true, nowait = true, desc = "prev buffer" })
-map('n', '[b',        ':bp<CR>',        { noremap = true, silent = true, nowait = true, desc = "prev buffer" })
-map('n', '}', ':bn<CR>',        { noremap = true, silent = true, nowait = true, desc = "next buffer" })
-map('n', ']b',        ':bn<CR>',        { noremap = true, silent = true, nowait = true, desc = "next buffer" })
-map('n', '<leader>bo', ':%bd|e#|bd#<CR>',       { noremap = true, silent = true, nowait = true, desc = "close all but current or pinned" })
+map('n', '{',  ':bp<CR>', { noremap = true, silent = true, nowait = true, desc = "prev buffer" })
+map('n', '[b', ':bp<CR>', { noremap = true, silent = true, nowait = true, desc = "prev buffer" })
+map('n', '}',  ':bn<CR>', { noremap = true, silent = true, nowait = true, desc = "next buffer" })
+map('n', ']b', ':bn<CR>', { noremap = true, silent = true, nowait = true, desc = "next buffer" })
+map('n', '<leader>bo', ':%bd|e#|bd#<CR>',     { noremap = true, silent = true, nowait = true, desc = "close all but current or pinned" })
 map('n', '<leader>bO', ':bufdo bwipeout<CR>', { noremap = true, silent = true, nowait = true, desc = "close all buffers" })
 
 -- Cycle tabs.
-map('n', '[t',        ':tabp<CR>',      { noremap = true, silent = true, nowait = true, desc = "prev tab" })
-map('n', ']t',        ':tabn<CR>',      { noremap = true, silent = true, nowait = true, desc = "next tab" })
+map('n', '[t', ':tabp<CR>', { noremap = true, silent = true, nowait = true, desc = "prev tab" })
+map('n', ']t', ':tabn<CR>', { noremap = true, silent = true, nowait = true, desc = "next tab" })
 
 -- Next/prev quickfix
-map('n', '[q',        ':cprevious<CR>', { noremap = true, silent = true, nowait = true, desc = "prev quickfix" })
-map('n', ']q',        ':cnext<CR>',     { noremap = true, silent = true, nowait = true, desc = "next quickfix" })
+map('n', '[q', ':cprevious<CR>', { noremap = true, silent = true, nowait = true, desc = "prev quickfix" })
+map('n', ']q', ':cnext<CR>',     { noremap = true, silent = true, nowait = true, desc = "next quickfix" })
 
 -- Next/prev loclist
-map('n', '[w',        ':lprevious<CR>', { noremap = true, silent = true, nowait = true, desc = "prev loclist" })
-map('n', ']w',        ':lnext<CR>',     { noremap = true, silent = true, nowait = true, desc = "next loclist" })
+map('n', '[w', ':lprevious<CR>', { noremap = true, silent = true, nowait = true, desc = "prev loclist" })
+map('n', ']w', ':lnext<CR>',     { noremap = true, silent = true, nowait = true, desc = "next loclist" })
 
 -- CD shortcuts.
 map('n', '<leader>cd', ':cd <C-r>=expand("%:p:h")<CR>', { noremap = true, desc = "cd current file" })
 map('n', '<leader>cD', ':cd <C-r>=getcwd()<CR>',        { noremap = true, desc = "cd current cwd" })
 
 -- Show past git versions of a file.
-map('n', '<leader>gf', ':0Gclog<CR>',    { noremap = true, desc = "file past versions" })
+map('n', '<leader>gf', ':0Gclog<CR>', { noremap = true, desc = "file past versions" })
 
 -- Find past versions of this range
-map('v', '<leader>gf', ':Gclog<CR>',     { noremap = true, desc = "range past versions" })
+map('v', '<leader>gf', ':Gclog<CR>', { noremap = true, desc = "range past versions" })
 
 -- Git blame current line
-map('n', '<leader>gl', ':Git blame<CR>', { noremap = true, desc = "blame current line" })
+-- map('n', '<leader>gl', ':Git blame<CR>', { noremap = true, desc = "blame current line" })
 
 -- Show Git status.
-map('n', '<leader>gs', ':G<CR>',         { noremap = true, desc = "fugitive" })
+map('n', '<leader>gs', ':G<CR>', { noremap = true, desc = "fugitive" })
 
 -- Neogit
-map('n', '<leader>gg', ':Neogit<CR>',         { noremap = true, desc = "neogit (magit)" })
+map('n', '<leader>gg', ':Neogit<CR>', { noremap = true, desc = "neogit (magit)" })
 
 -- GV Commit Browser
 map('n', '<leader>gv', ':GV --all --decorate --branches<CR>', { noremap = true, desc = "gv all" })
@@ -146,39 +145,38 @@ map('n', '<leader>gV', ':GV --branches<CR>',                  { noremap = true, 
 map('v', '<leader>gv', ':GV<CR>',                             { noremap = true, desc = "gv" })
 
 -- Diffput 1 (middle file) in mergetool mode.
-map('n', '<leader>d1', ':diffput 1<CR>', { noremap = true, desc = "diffput middle" })
-map('v', '<leader>d1', ':diffput 1<CR>', { noremap = true, desc = "diffput middle" })
+-- map({'n','v'}, '<leader>d1', ':diffput 1<CR>', { noremap = true, desc = "diffput middle" })
 
 -- Gitdiff from left file.
-map('n', '<leader>d[', ':diffget //2<CR>', { noremap = true, desc = "diffget right" })
-map('v', '<leader>d[', ':diffget //2<CR>', { noremap = true, desc = "diffget right" })
+-- map({'n','v'}, '<leader>d[', ':diffget //2<CR>', { noremap = true, desc = "diffget right" })
 
 -- Gitdiff from right file.
-map('n', '<leader>d]', ':diffget //3<CR>', { noremap = true, desc = "diffget left" })
-map('v', '<leader>d]', ':diffget //3<CR>', { noremap = true, desc = "diffget left" })
+-- map({'n','v'}, '<leader>d]', ':diffget //3<CR>', { noremap = true, desc = "diffget left" })
 
 -- Diffput / Diffget for :windo diffthis
-map('n', '<leader>dp', ':diffput<CR>', { noremap = true, desc = "diffput" })
-map('v', '<leader>dp', ':diffput<CR>', { noremap = true, desc = "diffput" })
-map('n', '<leader>dg', ':diffget<CR>', { noremap = true, desc = "diffget" })
-map('v', '<leader>dg', ':diffget<CR>', { noremap = true, desc = "diffget" })
+-- map({'n','v'}, '<leader>dp', ':diffput<CR>', { noremap = true, desc = "diffput" })
+-- map({'n','v'}, '<leader>dg', ':diffget<CR>', { noremap = true, desc = "diffget" })
 
 -- File Explorer
 -- map('n', '<leader>n', ':NERDTreeToggle<CR>', { noremap = true, silent = true })
-map('n', '<leader>n', ':NvimTreeToggle<CR>',   { noremap = true, silent = true, desc = "nvim-tree" })
-map('n', '<leader>N', ':NvimTreeFindFile<CR>', { noremap = true, silent = true, desc = "nvim-tree current file" })
+-- map('n', '<leader>n', ':NvimTreeToggle<CR>',   { noremap = true, silent = true, desc = "nvim-tree" })
+-- map('n', '<leader>N', ':NvimTreeFindFile<CR>', { noremap = true, silent = true, desc = "nvim-tree current file" })
+map('n', '<leader>n', function()
+    Snacks.explorer()
+end, { noremap = true, silent = true, desc = "nvim-tree" })
+map('n', '<leader>N', function()
+    Snacks.explorer.reveal()
+end, { noremap = true, silent = true, desc = "nvim-tree current file" })
 map('n', '\\n', ':Oil<CR>',   { noremap = true, silent = true, desc = "oil" })
 map('n', '\\N', ':Oil .<CR>', { noremap = true, silent = true, desc = "oil pwd" })
 
 -- Easy Align
 -- Note: In order to use <Plug>, you cannot use noremap = true.
-map('n', '<leader>e', '<Plug>(LiveEasyAlign)', { silent = true, nowait = true, desc = "live easyalign" })
-map('x', '<leader>e', '<Plug>(LiveEasyAlign)', { silent = true, nowait = true, desc = "live easyalign" })
+map({'n','x'}, '<leader>e', '<Plug>(LiveEasyAlign)', { silent = true, nowait = true, desc = "live easyalign" })
 
 -- Easy Motion
-map('n', '<leader>s', '<Plug>(easymotion-bd-f)',      { silent = true, desc = "easymotion" })
-map('x', '<leader>s', '<Plug>(easymotion-bd-f)',      { silent = true, desc = "easymotion" })
-map('n', '<leader>S', '<Plug>(easymotion-overwin-f)', { silent = true, desc = "easymotion overwin" })
+--map({'n','x'}, '<leader>s', '<Plug>(easymotion-bd-f)',      { silent = true, desc = "easymotion" })
+--map('n', '<leader>S', '<Plug>(easymotion-overwin-f)', { silent = true, desc = "easymotion overwin" })
 
 -- Insert datetime (unix)
 map('n', '<leader>id1',  ':put =strftime(\'%Y-%m-%d %H:%M:%S.%06u %z\')', { noremap = true, desc = "unix time" })
@@ -209,15 +207,11 @@ map('n', '<leader>idt2', ':put =strftime(\'%I:%M:%S %p\')',               { nore
 
 -- Map gy and gp to yank and paste from clipboard register. gy will still allow for motions (such as gyy or gyiw).
 if vim.fn.has('win32') or vim.fn.has('win64') then
-    map('n', 'gp', '"+p', { noremap = true, silent = true, desc = "clipboard paste" })
-    map('x', 'gp', '"+p', { noremap = true, silent = true, desc = "clipboard paste" })
-    map('n', 'gy', '"+y', { noremap = true, silent = true, desc = "clipboard yank" })
-    map('x', 'gy', '"+y', { noremap = true, silent = true, desc = "clipboard yank" })
+    map({'n','x'}, 'gp', '"+p', { noremap = true, silent = true, desc = "clipboard paste" })
+    map({'n','x'}, 'gy', '"+y', { noremap = true, silent = true, desc = "clipboard yank" })
 else
-    map('n', 'gp', '*+p', { noremap = true, silent = true, desc = "clipboard paste" })
-    map('x', 'gp', '*+p', { noremap = true, silent = true, desc = "clipboard paste" })
-    map('n', 'gy', '*+y', { noremap = true, silent = true, desc = "clipboard yank" })
-    map('x', 'gy', '*+y', { noremap = true, silent = true, desc = "clipboard yank" })
+    map({'n','x'}, 'gp', '*+p', { noremap = true, silent = true, desc = "clipboard paste" })
+    map({'n','x'}, 'gy', '*+y', { noremap = true, silent = true, desc = "clipboard yank" })
 end
 
 -- Visual mode p will paste contents without overwritting the buffer.
@@ -227,26 +221,22 @@ map('x', 'p', '"_dP', { noremap = true, silent = true, desc = "paste no copy" })
 map('x', '<leader>p', 'p', { noremap = true, silent = true, desc = "paste copy" })
 
 -- gd in normal and visual mode will delete without overwriting what we just yanked.
-map('n', 'gd', '"_d', { noremap = true, silent = true, desc = "delete no copy" })
-map('x', 'gd', '"_d', { noremap = true, silent = true, desc = "delete no copy" })
+map({'n','x'}, 'gd', '"_d', { noremap = true, silent = true, desc = "delete no copy" })
 
 -- Close buffer without deleting window split.
-map('n', '<leader>bd', ':Bdelete<CR>',  { noremap = true, silent = true, desc = "delete buffer"})
-map('v', '<leader>bd', ':Bdelete<CR>',  { noremap = true, silent = true, desc = "delete buffer"})
-map('n', '<leader>bD', ':Bdelete!<CR>', { noremap = true, silent = true, desc = "delete! buffer"})
-map('v', '<leader>bD', ':Bdelete!<CR>', { noremap = true, silent = true, desc = "delete! buffer"})
+map({'n','v'}, '<leader>bd', ':Bdelete<CR>',  { noremap = true, silent = true, desc = "delete buffer"})
+map({'n','v'}, '<leader>bD', ':Bdelete!<CR>', { noremap = true, silent = true, desc = "delete! buffer"})
+map({'n','v'}, '<leader>bn', '<cmd>enew<CR>', { noremap = true, silent = true, desc = "new buffer"})
 
 -- Tab close / tab new.
-map('n', '<leader>tc', ':tabc<CR>',   { noremap = true, silent = true, desc = "close tab" })
-map('v', '<leader>tc', ':tabc<CR>',   { noremap = true, silent = true, desc = "close tab" })
-map('n', '<leader>tn', ':tabnew<CR>', { noremap = true, silent = true, desc = "new tab" })
-map('v', '<leader>tn', ':tabnew<CR>', { noremap = true, silent = true, desc = "new tab" })
+map({'n','v'}, '<leader>tc', ':tabc<CR>',   { noremap = true, silent = true, desc = "close tab" })
+map({'n','v'}, '<leader>tn', ':tabnew<CR>', { noremap = true, silent = true, desc = "new tab" })
 
--- Rename tab (requires tabby). Rename to _ for blank tab (since it can't reset to blank).
--- map('n', '<leader>tr', ':TabRename ', { noremap = true, silent = true, desc = "rename tab" })
--- map('v', '<leader>tr', ':TabRename ', { noremap = true, silent = true, desc = "rename tab" })
-map('n', '<leader>tr', '<cmd>lua _tab_rename()<CR>', { noremap = true, silent = true, desc = "rename tab" })
-map('v', '<leader>tr', '<cmd>lua _tab_rename()<CR>', { noremap = true, silent = true, desc = "rename tab" })
+-- Rename tab name
+map({"n", "v"}, "<leader>tr", function()
+    vim.t.tab_name = vim.fn.input("Tab name: ", vim.t.tab_name or "")
+    vim.cmd.redrawtabline()
+end, { silent = true, desc = "Rename Tab" })
 
 -- Jump to tab by number
 for i=1, 9 do
@@ -263,10 +253,6 @@ map('n', '<leader>tc', ':tabc<CR>',      { noremap = true, silent = true, desc =
 map('v', '<leader>tc', ':tabc<CR>',      { noremap = true, silent = true, desc = "close tab" })
 map('n', '<leader>tn', ':tabnew<CR>',    { noremap = true, silent = true, desc = "new tab" })
 map('v', '<leader>tn', ':tabnew<CR>',    { noremap = true, silent = true, desc = "new tab" })
-
--- Window close.
-map('n', '<leader>wc', '<C-w>c', { noremap = true, silent = true, desc = "close window"})
-map('v', '<leader>wc', '<C-w>c', { noremap = true, silent = true, desc = "close window"})
 
 map('n', '<leader>t=', ':Tabularize /=<CR>' ,         { noremap = true, desc = "tabularize =" })
 map('v', '<leader>t=', ':Tabularize /=<CR>',          { noremap = true, desc = "tabularize =" })
@@ -292,7 +278,7 @@ vim.cmd('autocmd! TermOpen term://* lua set_terminal_keymaps()')
 
 map({'n', 'i', 'v', 't'}, '<F1>', '<cmd>FloatermToggle<CR>', { noremap = true, silent = true, desc = "ToggleTerm" })
 map('n', '<leader>aa', '<cmd>FloatermToggle<CR>', { noremap = true, silent = true, desc = "ToggleTerm" })
-map('n', '<leader>as', '<cmd>Telescope floaterm<CR>', { noremap = true, silent = true, desc = "ToggleTerm" })
+-- map('n', '<leader>as', '<cmd>Telescope floaterm<CR>', { noremap = true, silent = true, desc = "ToggleTerm" })
 -- map('n', '<leader>an', '<cmd>FloatermNew<CR>', { noremap = true, silent = true, desc = "ToggleTerm" })
 map('n', '<leader>an', '<cmd>lua _new_floaterm_input()<CR>', { noremap = true, silent = true, desc = "ToggleTerm" })
 map('n', '<leader>ad', '<cmd>FloatermKill<CR>', { noremap = true, silent = true, desc = "ToggleTerm" })
@@ -322,23 +308,23 @@ if vim.fn.exists('g:GuiLoaded') then
 end
 
 -- LSP / Telescope
-map('n', '<leader>ff',       '<cmd>lua require("telescope.builtin").find_files({ hidden = true, no_ignore = true })<CR>', { noremap = true, silent = true, desc = 'find files' })
-map('n', '<leader>fF',       '<cmd>lua require("telescope.builtin").git_files()<CR>',                       { noremap = true, silent = true, desc = 'find git files' })
-map('n', '<leader>fr',       '<cmd>lua require("telescope.builtin").oldfiles()<CR>',                         { noremap = true, silent = true, desc = 'recent files' })
-map('n', '<leader>fg',       '<cmd>lua require("telescope").extensions.live_grep_args.live_grep_args()<CR>', { noremap = true, silent = true, desc = 'grep' })
-map('n', '<leader><leader>', '<cmd>lua require("telescope.builtin").buffers()<CR>',                          { noremap = true, silent = true, desc = 'buffers' })
-map('n', '<leader>fb',       '<cmd>lua require("telescope.builtin").buffers()<CR>',                          { noremap = true, silent = true, desc = 'buffers' })
-map('n', '<leader>fB',       '<Plug>BookmarkShowAll',  { desc = "bookmarks" })
-map('n', '<leader>fh',       '<cmd>lua require("telescope.builtin").help_tags()<CR>',                        { noremap = true, silent = true, desc = 'help' })
-map('n', '<leader>fq',       '<cmd>lua require("telescope.builtin").quickfix()<CR>',                         { noremap = true, silent = true, desc = 'quickfix' })
-map('n', '<leader>ft',       ':TodoTelescope<CR>',                                                           { noremap = true, silent = true, desc = 'todos' })
-map('n', '<leader>fj',       ':Telescope jumper<CR>',                                                        { noremap = true, silent = true, desc = 'jumper' })
-map('n', '<leader>M',        '<cmd>lua require("telescope.builtin").marks()<CR>',                            { noremap = true, silent = true, desc = 'marks' })
-map('n', '<leader>"',        '<cmd>lua require("telescope.builtin").registers()<CR>',                        { noremap = true, silent = true, desc = 'registers' })
-map('n', '<leader>/',        '<cmd>lua require("telescope.builtin").current_buffer_fuzzy_find()<CR>',        { noremap = true, silent = true, desc = 'swiper' })
-map('n', '<leader>gcc',      '<cmd>lua require("telescope.builtin").git_commits()<CR>',                      { noremap = true, silent = true, desc = 'commits' })
-map('n', '<leader>gcb',      '<cmd>lua require("telescope.builtin").git_bcommits()<CR>',                     { noremap = true, silent = true, desc = 'branch commits' })
-map('n', '<leader>gb',       '<cmd>lua require("telescope.builtin").git_branches()<CR>',                     { noremap = true, silent = true, desc = 'branches' })
+--map('n', '<leader>ff',       '<cmd>lua require("telescope.builtin").find_files({ hidden = true, no_ignore = true })<CR>', { noremap = true, silent = true, desc = 'find files' })
+--map('n', '<leader>fF',       '<cmd>lua require("telescope.builtin").git_files()<CR>',                       { noremap = true, silent = true, desc = 'find git files' })
+--map('n', '<leader>fr',       '<cmd>lua require("telescope.builtin").oldfiles()<CR>',                         { noremap = true, silent = true, desc = 'recent files' })
+--map('n', '<leader>fg',       '<cmd>lua require("telescope").extensions.live_grep_args.live_grep_args()<CR>', { noremap = true, silent = true, desc = 'grep' })
+--map('n', '<leader><leader>', '<cmd>lua require("telescope.builtin").buffers()<CR>',                          { noremap = true, silent = true, desc = 'buffers' })
+--map('n', '<leader>fb',       '<cmd>lua require("telescope.builtin").buffers()<CR>',                          { noremap = true, silent = true, desc = 'buffers' })
+--map('n', '<leader>fB',       '<Plug>BookmarkShowAll',  { desc = "bookmarks" })
+--map('n', '<leader>fh',       '<cmd>lua require("telescope.builtin").help_tags()<CR>',                        { noremap = true, silent = true, desc = 'help' })
+--map('n', '<leader>fq',       '<cmd>lua require("telescope.builtin").quickfix()<CR>',                         { noremap = true, silent = true, desc = 'quickfix' })
+--map('n', '<leader>ft',       ':TodoTelescope<CR>',                                                           { noremap = true, silent = true, desc = 'todos' })
+--map('n', '<leader>fj',       ':Telescope jumper<CR>',                                                        { noremap = true, silent = true, desc = 'jumper' })
+--map('n', '<leader>M',        '<cmd>lua require("telescope.builtin").marks()<CR>',                            { noremap = true, silent = true, desc = 'marks' })
+--map('n', '<leader>"',        '<cmd>lua require("telescope.builtin").registers()<CR>',                        { noremap = true, silent = true, desc = 'registers' })
+---- map('n', '<leader>/',        '<cmd>lua require("telescope.builtin").current_buffer_fuzzy_find()<CR>',        { noremap = true, silent = true, desc = 'swiper' })
+--map('n', '<leader>gcc',      '<cmd>lua require("telescope.builtin").git_commits()<CR>',                      { noremap = true, silent = true, desc = 'commits' })
+--map('n', '<leader>gcb',      '<cmd>lua require("telescope.builtin").git_bcommits()<CR>',                     { noremap = true, silent = true, desc = 'branch commits' })
+--map('n', '<leader>gb',       '<cmd>lua require("telescope.builtin").git_branches()<CR>',                     { noremap = true, silent = true, desc = 'branches' })
 
 -- Harpoon
 map('n', '<leader>pm', '<cmd>lua require("harpoon.ui").toggle_quick_menu()<CR>', { noremap = true, silent = true, desc = 'menu' })
@@ -352,20 +338,20 @@ for i=1, 9 do
 end
 
 map('n', '\\s',   ':SymbolsOutline<CR>',                                                { noremap = true, silent = true, desc = 'SymbolsOutline' })
-map('n', '\\jr',  '<cmd>lua require("telescope.builtin").lsp_references()<CR>',         { noremap = true, silent = true, desc = 'references' })
+--map('n', '\\jr',  '<cmd>lua require("telescope.builtin").lsp_references()<CR>',         { noremap = true, silent = true, desc = 'references' })
 map('n', '\\r',   '<cmd>lua vim.lsp.buf.rename()<CR>',                                  { noremap = true, silent = true, desc = 'rename' })
-map('n', '\\jd',  '<cmd>lua require("telescope.builtin").lsp_definitions()<CR>',        { noremap = true, silent = true, desc = "definitions" })
+--map('n', '\\jd',  '<cmd>lua require("telescope.builtin").lsp_definitions()<CR>',        { noremap = true, silent = true, desc = "definitions" })
 map('n', '\\\\',  '<cmd>lua vim.diagnostic.open_float({scope = "cursor"})<CR>',                           { noremap = true, silent = true, nowait = true, desc = "line diagnostics" })
-map('n', '\\DF',  '<cmd>lua require("telescope.builtin").diagnostics({ bufnr=0 })<CR>', { noremap = true, silent = true, desc = "file diagnostics" })
-map('n', '\\DD',  '<cmd>lua require("telescope.builtin").diagnostics()<CR>',            { noremap = true, silent = true, desc = "project diagnostics" })
+--map('n', '\\DF',  '<cmd>lua require("telescope.builtin").diagnostics({ bufnr=0 })<CR>', { noremap = true, silent = true, desc = "file diagnostics" })
+--map('n', '\\DD',  '<cmd>lua require("telescope.builtin").diagnostics()<CR>',            { noremap = true, silent = true, desc = "project diagnostics" })
 map('n', '\\DT',  '<cmd>lua ToggleDiagnosticVirtualText()<CR>',                         { noremap = true, silent = true, desc = "toggle virtual text" })
 map('n', '[e',    '<cmd>lua vim.diagnostic.goto_prev()<CR>',                            { noremap = true, silent = true, desc = "prev error" })
 map('n', ']e',    '<cmd>lua vim.diagnostic.goto_next()<CR>',                            { noremap = true, silent = true, desc = "next error" })
-map('n', '\\js',  '<cmd>lua require("telescope.builtin").lsp_document_symbols()<CR>',   { noremap = true, silent = true, desc = "buffer symbols" })
-map('n', '\\jS',  '<cmd>lua require("telescope.builtin").lsp_workplace_symbols()<CR>',  { noremap = true, silent = true, desc = "project symbols" })
+--map('n', '\\js',  '<cmd>lua require("telescope.builtin").lsp_document_symbols()<CR>',   { noremap = true, silent = true, desc = "buffer symbols" })
+--map('n', '\\jS',  '<cmd>lua require("telescope.builtin").lsp_workplace_symbols()<CR>',  { noremap = true, silent = true, desc = "project symbols" })
 map('n', '\\a',   '<cmd>lua vim.lsp.buf.code_action()<CR>',                             { noremap = true, silent = true, desc = "code action" })
-map('n', '\\ji',  '<cmd>lua require("telescope.builtin").lsp_implementations()<CR>',    { noremap = true, silent = true, desc = "implementations"})
-map('n', '\\jt',  '<cmd>lua require("telescope.builtin").lsp_type_definitions()<CR>',   { noremap = true, silent = true, desc = "type definitions" })
+--map('n', '\\ji',  '<cmd>lua require("telescope.builtin").lsp_implementations()<CR>',    { noremap = true, silent = true, desc = "implementations"})
+--map('n', '\\jt',  '<cmd>lua require("telescope.builtin").lsp_type_definitions()<CR>',   { noremap = true, silent = true, desc = "type definitions" })
 map('n', '\\f',   '<cmd>lua vim.lsp.buf.format({ timeout=5000 })<CR>',                         { noremap = true, silent = true, desc = "format" })
 map('x', '\\f',   '<cmd>lua vim.lsp.buf.format({ timeout=5000 })<CR>',                        { noremap = true, silent = true, desc = "format range" })
 map('n', '\\F',   '<cmd>lua ToggleFormatFileOnSave()<CR>',                              { noremap = true, silent = true, desc = "toggle format on save" })
@@ -383,8 +369,6 @@ map({'n', 'i', 's', 'v'}, '<C-s>', '<cmd>lua vim.lsp.buf.signature_help()<CR>', 
 -- Shows signature for function.
 map('i', '<C-s>', '<cmd>lua vim.lsp.buf.signature_help()<CR>',                          { noremap = true, silent = true, desc = "view signature" })
 
--- Swap window splits
-map('n', '<leader>wS', '<cmd>lua require("swap-split").swap()<CR>', { noremap = true, silent = true, desc = "swap windows" })
 map('n', '<leader>;c', '<plug>CyclistNext',                         { noremap = true, silent = true, desc = "cyclist: next" })
 map('n', '<leader>;C', '<plug>CyclistPrev',                         { noremap = true, silent = true, desc = "cyclist: prev" })
 
@@ -392,26 +376,24 @@ map('n', '<leader>;C', '<plug>CyclistPrev',                         { noremap = 
 -- Toggle settings
 --------------------------------------------------------------------------------
 -- Toggle between absolute and relative line numbers.
-map('n', '<Leader>;ln',      '<cmd>lua ToggleLineNumbers()<CR>',                              { noremap = true, silent = true, nowait = true, desc = "toggle relative numbers" })
+map('n', '<Leader>;n',      '<cmd>lua ToggleLineNumbers()<CR>',                              { noremap = true, silent = true, nowait = true, desc = "toggle relative numbers" })
 -- Toggle visibility of line numbers.
-map('n', '<Leader>;lN',      '<cmd>lua ToggleNoNumbers()<CR>',                                { noremap = true, silent = true, nowait = true, desc = "toggle numbers" })
+-- map('n', '<Leader>;N',      '<cmd>lua ToggleNoNumbers()<CR>',                                { noremap = true, silent = true, nowait = true, desc = "toggle numbers" })
 -- Toggle highlighting over 80 chars.
 map('n', '<leader>;o',       '<cmd>lua ToggleOverLength()<CR>',                               { noremap = true, silent = true, desc = "toggle overlength" })
-map('n', '<leader>;<CR>',    '<cmd>lua ToggleWrap()<CR>',                                     { noremap = true, silent = true, desc = "toggle wordwrap" })
+-- map('n', '<leader>;<CR>',    '<cmd>lua ToggleWrap()<CR>',                                     { noremap = true, silent = true, desc = "toggle wordwrap" })
 map('n', '<leader>;<tab>',   '<cmd>lua TabsSpaces()<CR>',                                     { noremap = true, silent = true, desc = "toggle tabs/spaces" })
 map('n', '<leader>;`',       '<cmd>lua ConvertTabsSpaces()<CR>',                              { noremap = true, silent = true, desc = "convert tabs/spaces" })
 -- Remove trailing spaces.
 map('n', '<leader>;<space>', ':%s/\\s\\+$//<CR>:let @/=\'\'<CR>',                             { noremap = true, silent = true, desc = "remove trailing spaces" })
 -- Tabstops
-map('n', '<leader>;1',       ':set tabstop=1<CR>:set shiftwidth=1<CR>:set softtabstop=1<CR>', { noremap = true, silent = true, desc = "set tabwidth to 1" })
-map('n', '<leader>;2',       ':set tabstop=2<CR>:set shiftwidth=2<CR>:set softtabstop=2<CR>', { noremap = true, silent = true, desc = "set tabwidth to 2" })
-map('n', '<leader>;3',       ':set tabstop=3<CR>:set shiftwidth=3<CR>:set softtabstop=3<CR>', { noremap = true, silent = true, desc = "set tabwidth to 3" })
-map('n', '<leader>;4',       ':set tabstop=4<CR>:set shiftwidth=4<CR>:set softtabstop=4<CR>', { noremap = true, silent = true, desc = "set tabwidth to 4" })
-map('n', '<leader>;5',       ':set tabstop=5<CR>:set shiftwidth=5<CR>:set softtabstop=5<CR>', { noremap = true, silent = true, desc = "set tabwidth to 5" })
-map('n', '<leader>;6',       ':set tabstop=6<CR>:set shiftwidth=6<CR>:set softtabstop=6<CR>', { noremap = true, silent = true, desc = "set tabwidth to 6" })
-map('n', '<leader>;7',       ':set tabstop=7<CR>:set shiftwidth=7<CR>:set softtabstop=7<CR>', { noremap = true, silent = true, desc = "set tabwidth to 7" })
-map('n', '<leader>;8',       ':set tabstop=8<CR>:set shiftwidth=8<CR>:set softtabstop=8<CR>', { noremap = true, silent = true, desc = "set tabwidth to 8" })
-map('n', '<leader>;9',       ':set tabstop=9<CR>:set shiftwidth=9<CR>:set softtabstop=9<CR>', { noremap = true, silent = true, desc = "set tabwidth to 9" })
+for width = 1, 8 do
+    map({"n", "v"}, "<leader>;" .. width, function()
+	vim.opt_local.tabstop = width
+	vim.opt_local.shiftwidth = width
+	vim.opt_local.softtabstop = width
+    end, { silent = true, desc = "Set indentation width to " .. width })
+end
 
 --------------------------------------------------------------------------------
 -- Move splits
@@ -425,33 +407,14 @@ map('v', '<leader>K', '<ESC><C-w>K', { noremap = true, silent = true, desc = "mo
 map('n', '<leader>L', '<C-w>L',      { noremap = true, silent = true, desc = "move buffer bottom" })
 map('v', '<leader>L', '<ESC><C-w>L', { noremap = true, silent = true, desc = "move buffer bottom" })
 
---------------------------------------------------------------------------------
--- Other window commands
---------------------------------------------------------------------------------
-map('n', '<leader>ws', '<C-w>s',      { noremap = true, silent = true, desc = "split" })
-map('v', '<leader>ws', '<ESC><C-w>s', { noremap = true, silent = true, desc = "split" })
-map('n', '<leader>wv', '<C-w>v',      { noremap = true, silent = true, desc = "vsplit" })
-map('v', '<leader>wv', '<ESC><C-w>v', { noremap = true, silent = true, desc = "vsplit" })
-map('n', '<leader>wr', '<C-w>r',      { noremap = true, silent = true, desc = "rotate CW" })
-map('v', '<leader>wr', '<ESC><C-w>r', { noremap = true, silent = true, desc = "rotate CW" })
-map('n', '<leader>wR', '<C-w>R',      { noremap = true, silent = true, desc = "rotate CCW" })
-map('v', '<leader>wR', '<ESC><C-w>R', { noremap = true, silent = true, desc = "rotate CCW" })
-map('n', '<leader>wo', '<C-w>o',      { noremap = true, silent = true, desc = "only this window" })
-map('v', '<leader>wo', '<ESC><C-w>o', { noremap = true, silent = true, desc = "only this window" })
-map('n', '<leader>wh', '<C-w>h',      { noremap = true, silent = true, desc = "left" })
-map('v', '<leader>wh', '<ESC><C-w>h', { noremap = true, silent = true, desc = "left" })
-map('n', '<leader>wj', '<C-w>j',      { noremap = true, silent = true, desc = "down" })
-map('v', '<leader>wj', '<ESC><C-w>j', { noremap = true, silent = true, desc = "down" })
-map('n', '<leader>wk', '<C-w>k',      { noremap = true, silent = true, desc = "up" })
-map('v', '<leader>wk', '<ESC><C-w>k', { noremap = true, silent = true, desc = "up" })
-map('n', '<leader>wl', '<C-w>l',      { noremap = true, silent = true, desc = "right" })
-map('v', '<leader>wl', '<ESC><C-w>l', { noremap = true, silent = true, desc = "right" })
+map("n", "<leader>w", "<C-w>",      { silent = true })
+map("v", "<leader>w", "<ESC><C-w>", { silent = true })
 
 -- Telescope DAP
-map('n', '\\dTc', ':Telescope dap commands<CR>',         { noremap = true, silent = true, desc = "commands" })
-map('n', '\\dTb', ':Telescope dap list_breakpoints<CR>', { noremap = true, silent = true, desc = "breakpoints" })
-map('n', '\\dTv', ':Telescope dap variables<CR>',        { noremap = true, silent = true, desc = "variables" })
-map('n', '\\dTf', ':Telescope dap frames<CR>',           { noremap = true, silent = true, desc = "frames" })
+--map('n', '\\dTc', ':Telescope dap commands<CR>',         { noremap = true, silent = true, desc = "commands" })
+--map('n', '\\dTb', ':Telescope dap list_breakpoints<CR>', { noremap = true, silent = true, desc = "breakpoints" })
+--map('n', '\\dTv', ':Telescope dap variables<CR>',        { noremap = true, silent = true, desc = "variables" })
+--map('n', '\\dTf', ':Telescope dap frames<CR>',           { noremap = true, silent = true, desc = "frames" })
 
 -- Dap commands
 map('n', '\\dc', '<cmd>DapContinue<CR>',                                                           { noremap = true, silent = true, desc = "Continue" })
