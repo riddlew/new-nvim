@@ -1,6 +1,6 @@
-vim.cmd.packadd("bbye")
+--vim.cmd.packadd("bbye")
 vim.cmd.packadd("vim-tmux-navigator")
-vim.cmd.packadd("fugitive")
+vim.cmd.packadd("vim-fugitive")
 vim.cmd.packadd("vim-easy-align")
 vim.cmd.packadd("vim-sleuth")
 vim.cmd.packadd("vim-sneak") -- My fork
