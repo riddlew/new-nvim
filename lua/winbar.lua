@@ -174,7 +174,7 @@ M.get_location = function()
     if not isempty(location) and location ~= "error" then
       return table.concat({
         colors.winbar_location,
-        "  ",
+        " > ",
         location,
         colors.reset
       })
@@ -194,9 +194,7 @@ M.get_git_branch = function()
   if isempty(branch) then
     return ""
   else
-    -- return "   " .. branch .. " "
-    -- return " שׂ " .. branch .. " "
-    return " 󰘬 " .. branch .. " "
+    return "  " .. branch .. " "
   end
 end
 
@@ -359,7 +357,7 @@ M.get_statusline = function()
   local lines_columns = " %l/%L(%p%%):%c"
   local diag = M.get_diag_counts()
 
-  if vim.bo.buftype == "terminal" then
+  if vim.bo.buftype == "terminal" and vim.fn.exists(":FloatermNew") == 2 then
     local ftbufs = vim.api.nvim_call_function("floaterm#buflist#gather", {})
     local cnt = #ftbufs
 

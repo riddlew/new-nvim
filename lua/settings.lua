@@ -186,3 +186,34 @@ vim.g.floaterm_autoinsert = false
 -- Visual Multi Cursors
 vim.g.VM_leader = '<leader>.'
 vim.g.VM_theme = 'ocean'
+
+-- Windows Powershell Configuration
+if vim.fn.has("win32") == 1 then
+	vim.cmd([[
+		set noshelltemp
+		let &shell = 'powershell'
+		let &shellcmdflag = '-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command '
+		let &shellcmdflag .= '[Console]::InputEncoding=[Console]::OutputEncoding-[System.Text.UTF8Encoding]::new();'
+		let &shellcmdflag .= '$PSDefaultParameterValues[''Out-File:Encoding'']=''utf8'';'
+		let &shellpipe = '> %s 2>&1'
+		set shellquote= shellxquote=
+	]])
+
+	if vim.fn.executables('pwsh') == 1 then
+		vim.cmd([[
+			let &shell = 'pwsh'
+			let &shellcmdflag .= '$PSStyle.OutputRendering = ''PlainText'';'
+			" Workaround (may not be needed in future version of pwsh):
+			let $__SuppressAnsiEscapeSequences = 1
+		]])
+	end
+end
+
+-- Highlight $() and other items in shell scripts
+if vim.g.is_posix == nil
+	and vim.g.is_bash == nil
+	and vim.g.is_kornshell == nil
+	and vim.g.is_dash == nil
+then
+	vim.g.is_posix = 1
+end

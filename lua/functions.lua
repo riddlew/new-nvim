@@ -31,23 +31,43 @@ function ToggleWrap()
 end
 
 function TabsSpaces()
-    if vim.api.nvim_buf_get_option(0, 'expandtab') == true then
-        vim.api.nvim_buf_set_option(0, 'expandtab', false)
-        print("Using TABS")
-    else
-        vim.api.nvim_buf_set_option(0, 'expandtab', true)
-        print("Using SPACES")
-    end
+	vim.opt_local.expandtab = not vim.bo.expandtab
+	print("Indentation: " .. (vim.bo.expandtab and "spaces" or "tabs"))
 end
 
 function ConvertTabsSpaces()
-    if vim.api.nvim_buf_get_option(0, 'expandtab') == true then
-        vim.cmd('%s/\\t/\\ \\ \\ \\ /g')
-        print("Converted TABS to SPACES")
-    else
-        vim.cmd('%s/\\ \\ \\ \\ /\\t/g')
-        print("Converted SPACES to TABS")
-    end
+	local buf = vim.api.nvim_get_current_buf()
+	local to_spaces = vim.bo.expandtab
+	local tabstop = vim.bo.tabstop
+	local lines = vim.api.nvim_buf_get_lines(buf, 0, -1, false)
+	local changed = 0
+
+	for i = #lines, 1, -1 do
+		local indent = lines[i]:match("^[ \t]+")
+
+		if indent then
+			local width = vim.fn.strdisplaywidth(indent)
+			local replacement
+
+			if to_spaces then
+				replacement = string.rep(" ", width)
+			else
+				replacement = string.rep("\t", math.floor(width / tabstop))
+					.. string.rep(" ", width % tabstop)
+			end
+
+			if replacement ~= indent then
+				if changed > 0 then
+					vim.cmd("undojoin")
+				end
+
+				vim.api.nvim_buf_set_text(buf, i - 1, 0, i - 1, #indent, { replacement })
+				changed = changed + 1
+			end
+		end
+	end
+
+	print(("Converted indentation to %s (%d lines)"):format(to_spaces and "spaces" or "tabs", changed))
 end
 
 function FontSize(amount, reset)
