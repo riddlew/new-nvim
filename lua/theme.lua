@@ -1,3 +1,16 @@
+local function blend(fg, bg)
+  local alpha = tonumber(fg:sub(8, 9), 16) / 255
+
+  local function channel(i)
+    local f = tonumber(fg:sub(i, i + 1), 16)
+    local b = tonumber(bg:sub(i, i + 1), 16)
+    return math.floor(f * alpha + b * (1 - alpha) + 0.5)
+  end
+
+  return string.format("#%02x%02x%02x",
+    channel(2), channel(4), channel(6))
+end
+
 local function hi(group, style)
     local fg = "NONE"
     local ctermfg = "NONE"
@@ -43,6 +56,7 @@ end
 
 -- vim.cmd('colorscheme catppuccin')
 vim.cmd('colorscheme tomorrow-night')
+require('colors.tomorrow-night-tweaks')
 
 -- vim.cmd('hi Normal guibg=#262626 gui=none')
 -- vim.cmd('hi Comment gui=none cterm=none')

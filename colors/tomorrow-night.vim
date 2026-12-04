@@ -56,6 +56,10 @@ let s:dark_blue2  = "#5a7185"
 let s:pink        = "#f0a0c0"
 let s:debug        = "#FF00FF"
 
+let s:git_green = "#57F90058"
+let s:git_red   = "#F9001058"
+let s:git_blue  = "#00CDF958"
+
 
 
 " let s:fg          = "#e8e8d3"
@@ -911,15 +915,15 @@ call s:L("htmlLink", "Underlined")
 " hi link gitcommitSelectedArrow gitcommitSelectedFile
 " hi link gitcommitUnmergedArrow gitcommitUnmergedFile
 
-call s:H("diffAdded",      { "fg": s:green })
-call s:H("diffRemoved",    { "fg": s:red })
-call s:H("GitSignsAdd",    { "fg": s:green })
-call s:H("GitSignsChange", { "fg": s:blue })
-call s:H("GitSignsDelete", { "fg": s:red })
-call s:H("DiffAdd",        { "bg": s:green, "fg": s:bg })
-call s:H("DiffChange",     { "bg": s:dark_blue,   "fg": s:bg })
-call s:H("DiffDelete",     { "bg": s:red,   "fg": s:bg })
-call s:H("DiffText",       { "bg": s:blue,  "fg": s:bg })
+call s:H("diffAdded",      { "fg": s:git_green })
+call s:H("diffRemoved",    { "fg": s:git_red   })
+call s:H("GitSignsAdd",    { "fg": s:git_green })
+call s:H("GitSignsChange", { "fg": s:git_blue  })
+call s:H("GitSignsDelete", { "fg": s:git_red   })
+call s:H("DiffAdd",        { "bg": s:git_green })
+call s:H("DiffChange",     { "bg": s:git_blue  })
+call s:H("DiffDelete",     { "bg": s:git_red   })
+call s:H("DiffText",       { "bg": s:git_blue  })
 
 " *******************
 " * Neovim Terminal *
@@ -1027,13 +1031,6 @@ call s:H("DiagnosticVirtualTextHint",   { "fg": s:cyan })
 call s:H("GitGutterAdd",    { "fg": s:green })
 call s:H("GitGutterChange", { "fg": s:red })
 call s:H("GitGutterDelete", { "fg": s:blue })
-
-" **********************
-" * lewis6991/gitsigns *
-" **********************
-call s:H("GitSignsAdd",    { "fg": s:green })
-call s:H("GitSignsDelete", { "fg": s:red })
-call s:H("GitSignsChange", { "fg": s:blue })
 
 " ********************
 " * hrsh7th/nvim-cmp *
